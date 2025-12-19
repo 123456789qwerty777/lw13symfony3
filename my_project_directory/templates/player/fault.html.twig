@@ -1,0 +1,7 @@
+{% for error in errors %}
+    {% if error is iterable %}
+        {{ error.message }}
+    {% else %}
+        {{ error }}
+    {% endif %}
+{% endfor %}

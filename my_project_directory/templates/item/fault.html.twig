@@ -1,0 +1,8 @@
+{# item/fault.html.twig #}
+{% for error in errors %}
+    {% if error.message is defined %}
+        {{ error.message }}
+    {% else %}
+        {{ error }}
+    {% endif %}
+{% endfor %}

@@ -1,0 +1,23 @@
+<h1>Список всех инвенторей</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Игрок</th>
+            <th>Предмет</th>
+        </tr>
+    </thead>
+<tbody>
+    {% for inventory in inventories %}
+    <tr>
+        <td>{{inventory.player}}</td>
+        <td>{{inventory.item}}</td>
+    <td><a href="{{ path('invupdateform', {'id': inventory.id}) }}">обновить</a></td>
+    <td><form action="{{ path('inventory_delete', {'id': inventory.id}) }}" method="post">
+            <input type="hidden" name="_method" value="DELETE">
+            <button type="submit">удалить</button>
+        </form></td>
+    </tr>
+    {% endfor %}
+</tbody>
+</table>
+<a href="{{ path('invformcreate') }}">Перейти на страницу создания предмета</a>
